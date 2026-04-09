@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class Person {
     private int x, y;
@@ -39,14 +40,23 @@ public class Person {
     public void setImage(String image) {
         this.image = image;
     }
-
     public boolean moveCorrect(int x, int y){
-        if (this.x == x && Math.abs(this.y - y) == 1 || this.y == y && Math.abs(this.x - x) == 1){
-            return true;
-        }
-        return false;
+        return this.x == x && Math.abs(this.y - y) == 1 || this.y == y && Math.abs(this.x - x) == 1;
     }
 
+    public boolean taskMonster(int difficultGame) {
+        System.out.println("Ответьте на вопрос: как называется гигантская волна, которую может вызвать подводное извержение?");
+        Scanner sc = new Scanner(System.in);
+        String ans = sc.nextLine();
+
+        if ("цунами".equals(ans)) {
+            System.out.println("Верно! Ты победил монстра");
+            return true;
+        } else {
+            System.out.println("Ты проиграл эту битву!");
+            return false;
+        }
+    }
     void move(int x, int y){
         this.x = x;
         this.y = y;

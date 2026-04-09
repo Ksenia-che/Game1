@@ -4,7 +4,11 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         String castle = "З";
-        int sizeBoard = 3;
+        int sizeBoard = 4;
+        Random r = new Random();
+        int countMonster = r.nextInt(sizeBoard) + 1;;
+
+
         Person person = new Person(sizeBoard);
 
 
@@ -19,17 +23,22 @@ public class Main {
 
 
         int count_monster = sizeBoard * sizeBoard - sizeBoard - 5;
-        Random r = new Random();
+        Random random = new Random();
 
-        Monster[] arrMonster = new Monster[count_monster + 1];
-        int count = 0;
-        Monster test;
-        while (count <= count_monster){
-            test = new Monster(sizeBoard);
-            if (board[test.getY()][test.getX()].equals("  ")){
-                board[test.getY()][test.getX()] = test.getImage();
-                arrMonster[count] = test;
-                count++;
+
+        Monster[] arrMonster = new Monster[count_monster];
+                int count = 0;
+                Monster test;
+        while (count < countMonster){
+                    if (r.nextBoolean()) {
+                        test = new Monster(sizeBoard);
+                    }else {
+                        test = new ScaryMonster(sizeBoard);
+                    }
+                    if (board[test.getY()][test.getX()].equals("  ")){
+                        board[test.getY()][test.getX()] = test.getImage();
+                        arrMonster[count] = test;
+                        count++;
             }
 
         }
@@ -100,7 +109,7 @@ public class Main {
     static void outputBoard(String[][] board, int live) {
         String leftBlock = "| ";
         String rightBlock = "|";
-        String wall = "+ —— + —— + —— + —— + —— +";
+        String wall = "+ —— + —— + —— + —— + ";
 
         for (String[] raw : board) {
             System.out.println(wall);

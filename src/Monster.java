@@ -24,22 +24,22 @@ public class Monster {
     }
 
     public boolean conflictPerson(int perX, int perY){
+
         return perY - 1 == this.y && perX - 1 == this.x;
     }
 
     public void setImage(String image) {
+
         this.image = image;
     }
 
     public boolean taskMonster(int difficultGame){
-        System.out.println("Решите задачу:");
-        int x = r.nextInt(100);
-        int y = r.nextInt(100);
-        int trueAnswer = x + y;
-        System.out.println("Реши пример: " + x + " + " + y + " = ?");
+        System.out.println("Ответь на вопрос: могут ли извергаться вулканы под водой?");
+        System.out.println("Введите 'да' или 'нет':");
         Scanner sc = new Scanner(System.in);
-        int ans = sc.nextInt();
-        if (trueAnswer == ans) {
+        String ans = sc.nextLine();
+
+        if ("да".equals(ans)) {
             System.out.println("Верно! Ты победил монстра");
             return true;
         }
